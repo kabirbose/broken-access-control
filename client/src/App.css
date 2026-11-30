@@ -1,6 +1,14 @@
-#register-form {
+.container {
+    height: 100vh;
     display: flex;
+    justify-content: center;
+    align-items: center;
     flex-direction: column;
-    gap: 5px;
-    width: 20rem;
+}
+
+.links-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
 }
