@@ -27,7 +27,7 @@ function Login() {
     return (
         <div className='container'>
             <h2>Login</h2>
-            <form id='register-form' onSubmit={handleSubmit}>
+            <form id='login-form' onSubmit={handleSubmit}>
                 <input type="text" id="username" name="username" placeholder='Username' onChange={(e) => setUsername(e.target.value)} value={username} />
                 <input type="password" id="password" name="password" placeholder='Password' onChange={(e) => setPassword(e.target.value)} value={password} />
                 <button type='submit'>Login</button>
