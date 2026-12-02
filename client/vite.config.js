@@ -19,7 +19,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(root, 'index.html'),
-        register: resolve(root, 'register/index.html')
+        register: resolve(root, 'register/index.html'),
+        login: resolve(root, 'login/index.html'),
       }
     }
   }

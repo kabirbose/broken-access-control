@@ -26,13 +26,7 @@ def register():
     username = data.get('username')
     password = data.get('password')
 
-    if not username or not password:
-        return {'error': 'Username and password are required'}, 400
-
     conn = db_connection()
-    if conn is None:
-        return {'error': 'Database connection failed'}, 500
-
     try:
         cursor = conn.cursor()
         sql = """
@@ -41,9 +35,9 @@ def register():
         """
         cursor.execute(sql, (username, password))
         conn.commit()
-        return f"User: {cursor.lastrowid} created successfully!", 201
+        return {'message': f"User: {cursor.lastrowid} created successfully!", 'success': True}
     except sqlite3.IntegrityError:
-        return {'error': 'Username already exists'}, 409
+        return {'error': 'Username already exists', 'success': False}
     finally:
         conn.close()
 
@@ -53,10 +47,21 @@ def login():
     username = data.get('username')
     password = data.get('password')
 
-    print(username, password)
+    conn = db_connection()
+    try:
+        cursor = conn.cursor()
+        sql = """
+            SELECT id FROM users WHERE username = ? AND password = ?
+            LIMIT 1;
+        """
+        cursor.execute(sql, (username, password))
 
-    return {'message': 'Login success!', 'username': username}
-
-@app.route('/users', methods=['POST'])
-def users():
-    return
+        user = cursor.fetchone()
+        if user:
+            return {'message': f"User: {user[0]} logged in successfully!", 'success': True}
+        else:
+            return {'message': f"Invalid username or password.", 'success': False}
+    except sqlite3.Error as e:
+        return {'error': str(e), 'success': False}
+    finally:
+        conn.close()
