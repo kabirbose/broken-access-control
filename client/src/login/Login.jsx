@@ -3,27 +3,22 @@ import axios from "axios"
 import './Login.css'
 
 function Login() {
-    const [username, setUsername] = useState(localStorage.getItem('username') || "")
+    const [username, setUsername] = useState(localStorage.getItem("username") || "")
     const [password, setPassword] = useState("")
 
     useEffect(() => {
-        localStorage.setItem('username', username)
+        if (username !== "") {
+            localStorage.setItem('username', username)
+        }
     }, [username, password])
-
-    if (username !== '') {
-        window.location.href = '/dashboard/'
-    }
 
     const handleSubmit = async (e) => {
         e.preventDefault()
-
         try {
-            e.preventDefault()
             const existingUser = {
                 username,
                 password
             }
-
             const res = await axios.post('http://127.0.0.1:5001/login', existingUser)
             console.log("Login success:", res.data)
 
@@ -34,7 +29,6 @@ function Login() {
                 localStorage.clear("username", username)
                 alert(res.data.message || 'Login failed')
             }
-
         } catch (err) {
             localStorage.clear("username", username)
             console.error('Login failed:', err)

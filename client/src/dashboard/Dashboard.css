@@ -1,69 +1,64 @@
+header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid #2a2f3a;
+  background-color: #0f1115;
+}
+
+header button {
+  background-color: #181b22;
+  color: #e6edf3;
+  border: 1px solid #2a2f3a;
+  padding: 0.5rem 0.95rem;
+  font-size: 0.9rem;
+}
+
+header button:hover {
+  background-color: #1f242d;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+header + .container {
+  min-height: calc(100vh - 3.75rem);
+}
+
 #task-form {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
 }
 
 #task-table {
-    width: 100%;
-    max-width: 34rem;
-    border-collapse: collapse;
-    background-color: #181b22;
-    border: 1px solid #2a2f3a;
-    border-radius: 8px;
-    overflow: hidden;
-    font-size: 0.95rem;
+  width: 100%;
+  max-width: 34rem;
+  border-collapse: collapse;
+  background-color: #181b22;
+  border: 1px solid #2a2f3a;
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 0.95rem;
 }
 
 #task-table th,
 #task-table td {
-    padding: 0.75rem 1rem;
-    text-align: left;
-    border-bottom: 1px solid #2a2f3a;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #2a2f3a;
 }
 
 #task-table th {
-    background-color: #13161c;
-    color: #9ba3b0;
-    font-weight: 600;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+  background-color: #13161c;
+  color: #9ba3b0;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 #task-table tr:last-child td {
-    border-bottom: none;
-}
-
-
-#task-table {
-    width: 100%;
-    max-width: 34rem;
-    border-collapse: collapse;
-    background-color: #181b22;
-    border: 1px solid #2a2f3a;
-    border-radius: 8px;
-    overflow: hidden;
-    font-size: 0.95rem;
-}
-
-#task-table th,
-#task-table td {
-    padding: 0.75rem 1rem;
-    text-align: left;
-    border-bottom: 1px solid #2a2f3a;
-}
-
-#task-table th {
-    background-color: #13161c;
-    color: #9ba3b0;
-    font-weight: 600;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-}
-
-#task-table tr:last-child td {
-    border-bottom: none;
+  border-bottom: none;
 }

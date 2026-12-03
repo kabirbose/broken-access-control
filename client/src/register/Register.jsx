@@ -6,15 +6,9 @@ function Register() {
     const [username, setUsername] = useState(localStorage.getItem("username") || "")
     const [password, setPassword] = useState("")
 
-    if (username !== '') {
-        window.location.href = '/dashboard/'
-    }
-
     const handleSubmit = async (e) => {
         e.preventDefault()
-
         try {
-            e.preventDefault()
             const newUser = {
                 username,
                 password
