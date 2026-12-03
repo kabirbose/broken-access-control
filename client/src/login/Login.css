@@ -1,15 +1,1 @@
-.container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    height: 100vh;
-    gap: 20px;
-}
-
-#login-form {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    width: 20rem;
-}
+/* Auth form layout and card styles are defined in ../index.css */

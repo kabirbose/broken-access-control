@@ -10,6 +10,10 @@ function Login() {
         localStorage.setItem('username', username)
     }, [username, password])
 
+    if (username !== '') {
+        window.location.href = '/dashboard/'
+    }
+
     const handleSubmit = async (e) => {
         e.preventDefault()
 
