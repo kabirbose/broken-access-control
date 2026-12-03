@@ -1,16 +1,11 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import axios from "axios"
 import './Login.css'
 
 function Login() {
-    const [username, setUsername] = useState(localStorage.getItem("username") || "")
+    const loggedInUser = localStorage.getItem("username") || ""
+    const [username, setUsername] = useState("")
     const [password, setPassword] = useState("")
-
-    useEffect(() => {
-        if (username !== "") {
-            localStorage.setItem('username', username)
-        }
-    }, [username, password])
 
     const handleSubmit = async (e) => {
         e.preventDefault()
@@ -23,16 +18,25 @@ function Login() {
             console.log("Login success:", res.data)
 
             if (res.data.success) {
+                localStorage.setItem("username", username)
                 window.location.href = '/dashboard/'
             }
             else {
-                localStorage.clear("username", username)
+                localStorage.removeItem("username")
                 alert(res.data.message || 'Login failed')
             }
         } catch (err) {
-            localStorage.clear("username", username)
+            localStorage.removeItem("username")
             console.error('Login failed:', err)
         }
+    }
+
+    if (loggedInUser !== '') {
+        return (
+            <div className='container'>
+                <p>You are already logged in, {loggedInUser}. Visit your <a href='/dashboard/'>dashboard.</a></p>
+            </div>
+        )
     }
 
     return (

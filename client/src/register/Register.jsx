@@ -3,7 +3,8 @@ import axios from "axios"
 import './Register.css'
 
 function Register() {
-    const [username, setUsername] = useState(localStorage.getItem("username") || "")
+    const loggedInUser = localStorage.getItem("username") || ""
+    const [username, setUsername] = useState("")
     const [password, setPassword] = useState("")
 
     const handleSubmit = async (e) => {
@@ -20,6 +21,14 @@ function Register() {
         } catch (err) {
             console.error('Registration failed:', err)
         }
+    }
+
+    if (loggedInUser !== '') {
+        return (
+            <div className='container'>
+                <p>You are already logged in, {loggedInUser}. Visit your <a href='/dashboard/'>dashboard.</a></p>
+            </div>
+        )
     }
 
     return (

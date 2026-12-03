@@ -1,13 +1,17 @@
-import { useState } from 'react'
 import './Dashboard.css'
 
 function Dashboard() {
-    const [username, setUsername] = useState(localStorage.getItem("username") || '')
+    const username = localStorage.getItem("username") || ''
+
+    const handleLogout = () => {
+        localStorage.removeItem("username")
+        window.location.reload()
+    }
 
     if (username === '') {
         return (
             <div className='container'>
-                <h1>Please login first.</h1>
+                <p>Please <a href='/login/'>login</a> first.</p>
             </div>
         )
     }
@@ -15,7 +19,7 @@ function Dashboard() {
         return (
             <div>
                 <header>
-                    <button>Logout</button>
+                    <button type='button' onClick={handleLogout}>Logout</button>
                 </header>
 
                 <div className='container'>
