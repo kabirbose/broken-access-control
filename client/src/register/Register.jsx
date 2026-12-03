@@ -3,8 +3,12 @@ import axios from "axios"
 import './Register.css'
 
 function Register() {
-    const [username, setUsername] = useState("")
+    const [username, setUsername] = useState(localStorage.getItem("username") || "")
     const [password, setPassword] = useState("")
+
+    if (username !== '') {
+        window.location.href = '/dashboard/'
+    }
 
     const handleSubmit = async (e) => {
         e.preventDefault()
