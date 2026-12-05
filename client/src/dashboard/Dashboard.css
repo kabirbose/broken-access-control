@@ -34,7 +34,7 @@ header + .container {
 
 #task-table {
   width: 100%;
-  max-width: 34rem;
+  max-width: 44rem;
   border-collapse: collapse;
   background-color: #181b22;
   border: 1px solid #2a2f3a;
